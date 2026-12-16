@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="game-shell">
+  <header id="hud">
+    <div id="hud-title">
+      <h1>Twin Postcards</h1>
+      <p id="scene-name">Spot the difference</p>
+    </div>
+    <div id="counter-block">
+      <div id="found-counter">Found 0 of 8</div>
+      <div id="remaining-counter">8 differences remaining</div>
+      <div id="difference-pips" aria-label="Difference progress pips"></div>
+      <div id="progress-track"><div id="progress-fill"></div></div>
+    </div>
+    <div id="hud-stats">
+      <div class="stat"><span class="stat-label">Time</span><span id="timer-clock">3:00</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span id="score-value">0</span></div>
+      <div class="stat"><span class="stat-label">Mistakes</span><span id="mistake-count">0 / 5</span></div>
+      <div class="stat"><span class="stat-label">Hints</span><span id="hint-count">3</span></div>
+    </div>
+  </header>
+
+  <section id="picture-stage">
+    <canvas id="twin-pictures-canvas" width="1200" height="500"></canvas>
+
+    <div id="title-screen" class="overlay">
+      <div class="overlay-card">
+        <h2>Twin Postcards</h2>
+        <p class="tagline">Two near-identical postcards. One sneaky set of differences.</p>
+        <p>Click a difference on <strong>either picture</strong> to ring it on both.
+           Find them all before the timer runs out — five mistakes ends the round.</p>
+        <div id="level-select"></div>
+        <p class="controls-help">Mouse / tap: mark a difference &nbsp;·&nbsp; H: hint &nbsp;·&nbsp;
+           ← →: switch scene &nbsp;·&nbsp; R: restart &nbsp;·&nbsp; Enter: start</p>
+      </div>
+    </div>
+
+    <div id="win-screen" class="overlay hidden">
+      <div class="overlay-card">
+        <h2 id="win-heading">Postcard solved!</h2>
+        <p id="win-summary"></p>
+        <div class="overlay-buttons">
+          <button id="next-scene-button" type="button">Next scene →</button>
+          <button id="replay-scene-button" type="button">Replay scene</button>
+          <button id="win-menu-button" type="button">All scenes</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-message" class="hidden"></div>
+  </section>
+
+  <footer id="controls-bar">
+    <button id="hint-button" type="button">💡 Hint (H)</button>
+    <button id="restart-button" type="button">↻ Restart (R)</button>
+    <button id="menu-button" type="button">☰ Scenes</button>
+    <span id="controls-help">Click either picture to mark a difference · ←/→ scene · H hint · R restart</span>
+  </footer>
+</main>
+<script type="module" src="src/main-difference-game.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+/* Twin Postcards — warm paper-and-ink postcard styling */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #fdf6e3, #f3e2bb 55%, #e8cf9e);
+  color: #4a3220;
+  display: flex;
+  justify-content: center;
+  padding: 14px;
+}
+#game-shell { width: min(1240px, 100%); }
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: #fffaf0;
+  border: 2px solid #d9b878;
+  border-radius: 16px;
+  padding: 10px 20px;
+  box-shadow: 0 4px 14px rgba(120, 80, 20, 0.18);
+}
+#hud-title h1 { margin: 0; font-size: 30px; letter-spacing: 0.5px; color: #8a4b12; }
+#scene-name { margin: 2px 0 0; font-style: italic; color: #7a5c33; font-size: 15px; }
+#counter-block { flex: 1; text-align: center; }
+#found-counter { font-size: 17px; font-weight: bold; color: #6d4c41; }
+#remaining-counter { font-size: 26px; font-weight: bold; color: #c2185b; line-height: 1.15; }
+#remaining-counter.counter-urgent { color: #d32f2f; animation: counter-pulse 0.8s ease-in-out infinite alternate; }
+@keyframes counter-pulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+#difference-pips { display: flex; gap: 6px; justify-content: center; margin: 5px 0; }
+.difference-pip {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2.5px solid #c2185b; background: transparent;
+}
+.difference-pip.pip-found { background: #e91e63; box-shadow: inset 0 0 0 2.5px #fff; }
+#progress-track { height: 10px; background: #efdfc2; border-radius: 6px; overflow: hidden; }
+#progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #f48fb1, #e91e63);
+  border-radius: 6px;
+  transition: width 0.35s ease;
+}
+#hud-stats { display: flex; gap: 18px; }
+.stat { text-align: center; min-width: 64px; }
+.stat-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #9a7b4f; }
+.stat span:last-child { font-size: 24px; font-weight: bold; color: #5d3a12; }
+#timer-clock.timer-low { color: #d32f2f; }
+#picture-stage { position: relative; margin-top: 12px; }
+#twin-pictures-canvas {
+  width: 100%; height: auto; display: block;
+  background: #fffaf0;
+  border: 2px solid #d9b878;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(120, 80, 20, 0.2);
+  cursor: crosshair;
+}
+.overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(74, 50, 32, 0.42);
+  border-radius: 16px;
+  z-index: 3;
+}
+.overlay.hidden, .hidden { display: none !important; }
+.overlay-card {
+  background: #fffaf0;
+  border: 3px solid #d9b878;
+  border-radius: 18px;
+  padding: 26px 38px;
+  max-width: 720px;
+  text-align: center;
+  box-shadow: 0 12px 34px rgba(60, 35, 5, 0.35);
+}
+.overlay-card h2 { margin: 0 0 6px; font-size: 42px; color: #8a4b12; }
+.overlay-card p { margin: 8px 0; font-size: 17px; line-height: 1.45; }
+.tagline { font-style: italic; color: #c2185b; font-size: 19px !important; }
+#level-select { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 6px; }
+.level-card {
+  font-family: inherit; text-align: left; cursor: pointer;
+  background: #fdf1d7; border: 2px solid #d9b878; border-radius: 12px;
+  padding: 10px 14px; color: #5d3a12;
+}
+.level-card:hover { background: #fbe7bd; border-color: #c2185b; }
+.level-card strong { display: block; font-size: 18px; }
+.level-card span { font-size: 14px; color: #7a5c33; }
+.controls-help { font-size: 14px !important; color: #9a7b4f; }
+.overlay-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+button {
+  font-family: inherit; font-size: 16px; font-weight: bold;
+  background: #c2185b; color: #fff; border: none; border-radius: 10px;
+  padding: 10px 18px; cursor: pointer;
+  box-shadow: 0 3px 8px rgba(160, 20, 80, 0.35);
+}
+button:hover { background: #ad1457; }
+button:disabled { background: #c9b8a3; cursor: default; box-shadow: none; }
+#controls-bar {
+  display: flex; align-items: center; gap: 12px; margin-top: 12px;
+  background: #fffaf0; border: 2px solid #d9b878; border-radius: 16px;
+  padding: 10px 18px;
+}
+#controls-help { margin-left: auto; color: #9a7b4f; font-size: 14.5px; }
+#toast-message {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  background: rgba(58, 36, 14, 0.92); color: #ffe9c4;
+  font-size: 19px; font-weight: bold;
+  padding: 10px 22px; border-radius: 999px;
+  z-index: 4; pointer-events: none; white-space: nowrap;
+}
